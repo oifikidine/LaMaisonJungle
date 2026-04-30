@@ -1,0 +1,26 @@
+/*
+* Mise en forme du composant Banner.jsx
+*/
+
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    border-bottom: 3px solid #31b572;
+    background-color: white;
+}
+
+.banner img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.bannerTitle {
+    color: #31b572;
+    font-size:  2rem;
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}

@@ -1,0 +1,413 @@
+/* =============================================
+   STYLE DU COMPTEUR
+   ============================================= */
+
+/* ".counter" cible tous les éléments HTML qui ont la classe CSS "counter". */
+.counter {
+  /* Définit la taille du texte à 16 pixels. */
+  font-size: 16px;
+
+  /* Ajoute un espace intérieur (padding) : 5px en haut/bas, 10px à gauche/droite.
+     Le padding est l'espace entre le contenu et la bordure de l'élément. */
+  padding: 5px 10px;
+
+  /* Arrondit les coins de l'élément avec un rayon de 5 pixels.
+     Plus la valeur est grande, plus les coins sont arrondis. */
+  border-radius: 5px;
+
+  /* Applique la couleur d'accentuation définie dans les variables CSS de index.css.
+     "var(--accent)" lit la valeur de la variable "--accent" définie dans :root. */
+  color: var(--accent);
+
+  /* Applique la couleur de fond d'accentuation (légèrement transparente). */
+  background: var(--accent-bg);
+
+  /* Ajoute une bordure de 2px solide mais transparente (invisible par défaut).
+     On la prépare ici pour pouvoir l'animer au survol (hover). */
+  border: 2px solid transparent;
+
+  /* Anime les changements de la propriété "border-color" sur 0.3 secondes.
+     Cela crée un effet de transition douce quand on survole l'élément. */
+  transition: border-color 0.3s;
+
+  /* Ajoute un espace extérieur de 24px en bas de l'élément.
+     La marge (margin) est l'espace entre l'élément et ses voisins. */
+  margin-bottom: 24px;
+
+  /* "&:hover" est un sélecteur imbriqué (CSS moderne) qui s'applique
+     quand l'utilisateur passe la souris sur l'élément. */
+  &:hover {
+    /* Au survol, on rend la bordure visible avec la couleur d'accentuation. */
+    border-color: var(--accent-border);
+  }
+
+  /* "&:focus-visible" s'applique quand l'élément est sélectionné au clavier (tabulation).
+     C'est important pour l'accessibilité (a11y). */
+  &:focus-visible {
+    /* Affiche un contour de 2px autour de l'élément pour indiquer le focus clavier. */
+    outline: 2px solid var(--accent);
+    /* Décale le contour de 2px vers l'extérieur pour qu'il ne chevauche pas l'élément. */
+    outline-offset: 2px;
+  }
+}
+
+/* =============================================
+   STYLE DE LA SECTION HÉROS (IMAGE PRINCIPALE)
+   ============================================= */
+
+/* ".hero" est le conteneur de la section hero avec les logos superposés en 3D. */
+.hero {
+  /* "position: relative" permet de positionner les enfants absolus
+     par rapport à ce conteneur (et non par rapport à la page entière). */
+  position: relative;
+
+  /* On cible les classes .base, .framework et .vite en même temps avec une virgule.
+     Ces trois éléments partagent les mêmes règles de base. */
+  .base,
+  .framework,
+  .vite {
+    /* "inset-inline: 0" centre l'élément horizontalement
+       (équivalent moderne de "left: 0; right: 0"). */
+    inset-inline: 0;
+
+    /* "margin: 0 auto" centrage horizontal classique.
+       Les marges automatiques gauche et droite partagent l'espace disponible. */
+    margin: 0 auto;
+  }
+
+  /* Style spécifique pour l'élément de base (le logo principal). */
+  .base {
+    /* Définit une largeur fixe de 170 pixels. */
+    width: 170px;
+
+    /* "position: relative" pour que cet élément reste dans le flux normal
+       mais puisse servir de référence de positionnement. */
+    position: relative;
+
+    /* z-index contrôle l'ordre de superposition des éléments.
+       0 = couche de base, les éléments avec un z-index plus élevé apparaissent au-dessus. */
+    z-index: 0;
+  }
+
+  /* .framework et .vite seront positionnés de manière absolue. */
+  .framework,
+  .vite {
+    /* "position: absolute" sort l'élément du flux normal.
+       Il se positionne par rapport au premier parent "position: relative". */
+    position: absolute;
+  }
+
+  /* Style pour le logo du framework (React). */
+  .framework {
+    /* Passe au-dessus de .base avec un z-index plus élevé. */
+    z-index: 1;
+
+    /* Positionne le logo à 34px depuis le haut du conteneur parent. */
+    top: 34px;
+
+    /* Définit la hauteur du logo à 28 pixels. */
+    height: 28px;
+
+    /* transform applique une transformation 3D au logo.
+       - perspective(2000px) : profondeur de la perspective 3D.
+       - rotateZ(300deg) : rotation sur l'axe Z (rotation dans le plan).
+       - rotateX(44deg) : inclinaison vers l'avant/arrière.
+       - rotateY(39deg) : rotation gauche/droite.
+       - scale(1.4) : agrandissement de 40%. */
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  /* Style pour le logo Vite. */
+  .vite {
+    /* En dessous de .framework avec z-index 0. */
+    z-index: 0;
+
+    /* Positionné plus bas que .framework. */
+    top: 107px;
+
+    /* Hauteur de 26 pixels. */
+    height: 26px;
+
+    /* "width: auto" laisse le navigateur calculer la largeur automatiquement
+       pour conserver les proportions de l'image. */
+    width: auto;
+
+    /* Transformation 3D similaire à .framework mais avec une échelle réduite à 0.8 (80%).
+       Cela donne l'impression que Vite est plus loin/derrière React. */
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+/* =============================================
+   STYLE DU CONTENEUR CENTRAL
+   ============================================= */
+
+/* "#center" cible l'élément avec l'id "center" (id est unique sur la page, préfixe #). */
+#center {
+  /* "display: flex" active le modèle de boîte flexbox.
+     Les enfants directs deviennent des "flex items" faciles à aligner. */
+  display: flex;
+
+  /* "flex-direction: column" empile les enfants verticalement (de haut en bas). */
+  flex-direction: column;
+
+  /* "gap: 25px" ajoute 25px d'espace entre chaque enfant flex. */
+  gap: 25px;
+
+  /* "place-content: center" centre le contenu sur l'axe principal (vertical ici). */
+  place-content: center;
+
+  /* "place-items: center" centre les éléments sur l'axe transversal (horizontal ici). */
+  place-items: center;
+
+  /* "flex-grow: 1" permet à cet élément de prendre tout l'espace vertical disponible
+     dans son conteneur flex parent. */
+  flex-grow: 1;
+
+  /* @media est une règle conditionnelle CSS.
+     Ces styles s'appliquent uniquement si la largeur de l'écran est ≤ 1024px (tablettes/mobiles). */
+  @media (max-width: 1024px) {
+    /* Réduit les espaces intérieurs sur petits écrans. */
+    padding: 32px 20px 24px;
+    /* Réduit l'espace entre les enfants. */
+    gap: 18px;
+  }
+}
+
+/* =============================================
+   STYLE DE LA SECTION "PROCHAINES ÉTAPES"
+   ============================================= */
+
+/* "#next-steps" cible la section avec l'id "next-steps". */
+#next-steps {
+  /* Flexbox pour aligner les enfants côte à côte (direction "row" par défaut). */
+  display: flex;
+
+  /* Ajoute une ligne de séparation en haut de la section. */
+  border-top: 1px solid var(--border);
+
+  /* Aligne le texte à gauche à l'intérieur de chaque sous-section. */
+  text-align: left;
+
+  /* "& > div" cible tous les div enfants directs de #next-steps. */
+  & > div {
+    /* "flex: 1 1 0" permet à chaque div de grandir/rétrécir de manière égale.
+       Les chiffres représentent : flex-grow flex-shrink flex-basis. */
+    flex: 1 1 0;
+
+    /* Espace intérieur de 32px de tous les côtés. */
+    padding: 32px;
+
+    /* Réduit le padding sur petits écrans. */
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  /* ".icon" cible les éléments avec la classe "icon" à l'intérieur de #next-steps. */
+  .icon {
+    /* Espace de 16px sous l'icône. */
+    margin-bottom: 16px;
+
+    /* Dimensions fixes de l'icône : 22x22 pixels. */
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Sur petits écrans, on bascule en disposition verticale. */
+  @media (max-width: 1024px) {
+    /* Les enfants s'empilent verticalement au lieu d'être côte à côte. */
+    flex-direction: column;
+    /* Centre le texte sur mobile. */
+    text-align: center;
+  }
+}
+
+/* =============================================
+   STYLE DE LA SECTION DOCUMENTATION
+   ============================================= */
+
+/* "#docs" est une sous-section de #next-steps avec un séparateur visuel à droite. */
+#docs {
+  /* Ajoute une bordure droite pour séparer visuellement docs de la section voisine. */
+  border-right: 1px solid var(--border);
+
+  /* Sur mobile, on remplace la bordure droite par une bordure basse. */
+  @media (max-width: 1024px) {
+    /* Supprime la bordure droite sur petits écrans. */
+    border-right: none;
+    /* Ajoute une bordure en bas à la place. */
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* =============================================
+   STYLE DE LA LISTE DES LIENS SOCIAUX
+   ============================================= */
+
+/* Cible la balise <ul> (liste non ordonnée) à l'intérieur de #next-steps. */
+#next-steps ul {
+  /* Supprime les puces de liste par défaut (les petits ronds). */
+  list-style: none;
+
+  /* Supprime le padding par défaut des listes (l'indentation à gauche). */
+  padding: 0;
+
+  /* Active le flexbox pour aligner les liens côte à côte. */
+  display: flex;
+
+  /* 8px d'espace entre chaque item de la liste. */
+  gap: 8px;
+
+  /* Marges : 32px en haut, 0 ailleurs. */
+  margin: 32px 0 0;
+
+  /* ".logo" cible les images avec la classe "logo" dans cette liste. */
+  .logo {
+    /* Définit la hauteur des logos à 18px (la largeur s'adapte automatiquement). */
+    height: 18px;
+  }
+
+  /* Cible tous les liens <a> dans la liste. */
+  a {
+    /* Couleur du texte des liens : la couleur de titre définie dans les variables. */
+    color: var(--text-h);
+
+    /* Taille de police à 16px. */
+    font-size: 16px;
+
+    /* Coins arrondis de 6px pour donner un aspect "bouton". */
+    border-radius: 6px;
+
+    /* Fond semi-transparent pour l'aspect de bouton. */
+    background: var(--social-bg);
+
+    /* Flexbox pour aligner l'icône et le texte côte à côte à l'intérieur du lien. */
+    display: flex;
+
+    /* Espace intérieur : 6px en haut/bas, 12px à gauche/droite. */
+    padding: 6px 12px;
+
+    /* Centre verticalement les éléments à l'intérieur du lien. */
+    align-items: center;
+
+    /* 8px d'espace entre l'icône et le texte du lien. */
+    gap: 8px;
+
+    /* Supprime le soulignement des liens (décoration par défaut). */
+    text-decoration: none;
+
+    /* Prépare l'animation de l'ombre portée sur 0.3 secondes. */
+    transition: box-shadow 0.3s;
+
+    /* Au survol du lien, ajoute une ombre portée pour l'effet de surélévation. */
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+
+    /* ".button-icon" cible les icônes à l'intérieur des boutons/liens. */
+    .button-icon {
+      /* Dimensions fixes 18x18px pour les icônes des boutons. */
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  /* Styles responsives pour les petits écrans. */
+  @media (max-width: 1024px) {
+    /* Réduit la marge du haut sur mobile. */
+    margin-top: 20px;
+    /* "flex-wrap: wrap" permet aux items de passer à la ligne si manque de place. */
+    flex-wrap: wrap;
+    /* Centre les items sur l'axe transversal. */
+    justify-content: center;
+
+    /* Chaque <li> occupe environ la moitié de la largeur (2 colonnes). */
+    li {
+      /* "calc(50% - 8px)" : 50% de largeur moins la moitié du gap de 8px. */
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    /* Sur mobile, les liens s'étirent sur toute la largeur de leur <li>. */
+    a {
+      width: 100%;
+      /* Centre le contenu horizontalement dans le bouton. */
+      justify-content: center;
+      /* "box-sizing: border-box" fait que le padding est inclus dans la largeur déclarée. */
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* =============================================
+   STYLE DE L'ESPACEUR
+   ============================================= */
+
+/* "#spacer" est un élément vide qui sert uniquement à créer de l'espace visuel. */
+#spacer {
+  /* Hauteur fixe de 88px sur grand écran. */
+  height: 88px;
+
+  /* Ligne de séparation en haut pour délimiter visuellement la zone. */
+  border-top: 1px solid var(--border);
+
+  /* Sur mobile, on réduit la hauteur à 48px. */
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+/* =============================================
+   STYLE DES MARQUEURS DE BORD (TICKS)
+   ============================================= */
+
+/* ".ticks" crée des petites flèches décoratives aux extrémités d'une ligne. */
+.ticks {
+  /* "position: relative" permet de placer les pseudo-éléments ::before et ::after
+     par rapport à cet élément. */
+  position: relative;
+
+  /* L'élément occupe toute la largeur disponible. */
+  width: 100%;
+
+  /* "&::before" et "&::after" sont des pseudo-éléments CSS.
+     Ils permettent d'ajouter du contenu décoratif sans modifier le HTML. */
+  &::before,
+  &::after {
+    /* "content: ''" est obligatoire pour que les pseudo-éléments s'affichent.
+       Ici le contenu est vide car on veut juste un élément graphique. */
+    content: '';
+
+    /* "position: absolute" permet de placer ces éléments précisément
+       par rapport au conteneur ".ticks". */
+    position: absolute;
+
+    /* "top: -4.5px" décale les marqueurs légèrement au-dessus de la ligne du conteneur. */
+    top: -4.5px;
+
+    /* "border: 5px solid transparent" crée un triangle CSS.
+       En rendant certains côtés transparents et d'autres colorés,
+       on obtient une forme triangulaire (astuce CSS classique). */
+    border: 5px solid transparent;
+  }
+
+  /* Le marqueur gauche (flèche pointant à gauche). */
+  &::before {
+    /* Positionné tout à gauche. */
+    left: 0;
+
+    /* On rend uniquement le bord gauche coloré → triangle pointant à gauche. */
+    border-left-color: var(--border);
+  }
+
+  /* Le marqueur droit (flèche pointant à droite). */
+  &::after {
+    /* Positionné tout à droite. */
+    right: 0;
+
+    /* On rend uniquement le bord droit coloré → triangle pointant à droite. */
+    border-right-color: var(--border);
+  }
+}

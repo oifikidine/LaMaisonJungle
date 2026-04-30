@@ -1,0 +1,15 @@
+
+
+.lmj-plant-list {
+    list-style: none;
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 800px;
+}
+
+.imjPlantItem {
+    border: solid 2px black;
+    border-radius: 10px;
+    height: 150px;
+}
