@@ -12,49 +12,57 @@ const plantList = [
         name: 'montsera',
         category: 'classique',
         id: '1',
-        isBestSale: true
+        isBestSale: true,
+        isSpecialOffer: false
     },
     {
         name: 'ficus lyrata',
         category: 'classique',
         id: '2',
-        isBestSale: false
+        isBestSale: false,
+        isSpecialOffer: true
     },
     {
         name: 'pothos argenté',
         category: 'classique',
         id: '3',
-        isBestSale: true
+        isBestSale: true,
+        isSpecialOffer: false
     },
     {
         name: 'yucca',
         category: 'classique',
         id: '4',
-        isBestSale: false
+        isBestSale: false,
+        isSpecialOffer: true
     },
     {
         name: 'palmier',
         category: 'classique',
         id: '5',
-        isBestSale: false
+        isBestSale: false,
+        isSpecialOffer: false
     },
     {
         name: 'mawa fulera',
         category: 'classique',
         id: '6',
-        isBestSale: true
+        isBestSale: true,
+        isSpecialOffer: true
     },
     {
         name: 'mubuwasera',
         category: 'classique',
         id: '7',
-        isBestSale: false
+        isBestSale: false,
+        isSpecialOffer: false
     },
     {
         name: 'lang lang',
         category: 'classique',
         id: '8',
-        isBestSale: true
+        isBestSale: true,
+        isSpecialOffer: false
     },
 ];
 
@@ -65,16 +73,4 @@ const ShoppingList = () => {
         <ul className={styles['lmj-plant-list']}>
             {
                 plantList.map((plant) => (
-                    <li key={plant.id}>{plant.isBestSale ? <span>+++</span> : <span>---</span>}{plant.name}
-                    </li>
-                ))
-            }
-        </ul>
-    )
-}
-
-
-
-
-// j'exporte mon composant ShoppingList
-export default ShoppingList
+                   
