@@ -1,27 +1,35 @@
-// J'importe le fichier Banner.css appliqué au composant Banner.jsx
+/* ============================================================
+ * COMPOSANT : Banner
+ * RÔLE      : Afficher la bannière en haut de la page
+ * REÇOIT    : children (= ce qu'on met entre <Banner> et </Banner> dans App.jsx)
+ * AFFICHE   : Une div stylisée qui contient l'image et le titre passés depuis App.jsx
+ * UTILISÉ   : Dans App.jsx
+ *
+ * ÉTAPES :
+ *   1. On importe les styles CSS et l'image
+ *   2. On reçoit la prop spéciale "children" depuis App.jsx
+ *   3. On retourne une <div> stylisée qui affiche les children à l'intérieur
+ * ============================================================ */
+
+// ÉTAPE 1a — On importe les styles CSS pour styliser la bannière
 import styles from './style/Banner.module.css'
-// J'importe l'image unsplash depuis le dossier assets
+
+// ÉTAPE 1b — On importe l'image (disponible si besoin, mais ici l'image vient des children)
 import unsplashImage from '../assets/unsplash.jpg'
 
-
-// On déclare le composant "Banner" en utilisant une fonction fléchée (arrow function).
-// La syntaxe "const Banner = () => { ... }" est équivalente à "function Banner() { ... }".
-// C'est un composant React qui représente la bannière de la page.
-const Banner = () => {
-    // On déclare une variable "title" qui contient le texte du titre de la bannière
-    const title = "Bienvenue à la maison"
+// ÉTAPE 2 — On reçoit "children" comme prop
+// "children" est un mot réservé React : il représente tout ce qu'on
+// place ENTRE <Banner> et </Banner> dans le parent (App.jsx)
+// Exemple : <Banner><img/><h1>Titre</h1></Banner> → children = l'image + le titre
+const Banner = ({ children }) => {
 
     return (
-        // On retourne la structure JSX du composant
+        // ÉTAPE 3 — On retourne une <div> avec le style de la bannière
+        // {children} est remplacé par l'image et le titre envoyés depuis App.jsx
         <div className={styles.banner}>
-            {/* On affiche l'image unsplash dans la bannière */}
-            <img src={unsplashImage} alt="bannière" />
-            {/* On affiche le titre en utilisant la variable title entre accolades */}
-            <h1 className={styles.bannerTitle}>{title}</h1>
+            {children}
         </div>
     )
 }
 
-// On exporte le composant Banner pour qu'il soit utilisable depuis d'autres fichiers.
-// Grâce à "export default", on pourra l'importer avec : import Banner from './components/Banner'
 export default Banner

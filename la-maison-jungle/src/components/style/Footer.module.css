@@ -1,0 +1,28 @@
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px;
+    border-top: 3px solid #31b572;
+    background-color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.footerElem {
+    color: #31b572;
+    font-size: 1rem;
+}
+
+.footer input {
+    padding: 8px 12px;
+    border: 2px solid #31b572;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    width: 250px;
+}
+
+.footer input:focus {
+    border-color: #228a52;
+}
