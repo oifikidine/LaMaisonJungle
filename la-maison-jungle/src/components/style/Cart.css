@@ -1,7 +1,7 @@
 .cart {
     background-color: #31b572;
     color: white;
-    
+
 }
 
 h2 {
@@ -10,4 +10,58 @@ h2 {
 
 ul {
     list-style: none;
+}
+
+/* Bouton "Ouvrir le panier" — sur fond blanc, suit le style du site */
+button {
+    padding: 5px 10px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: var(--sans);
+    color: var(--accent);
+    background: var(--accent-bg);
+    transition: border-color 0.3s;
+}
+
+button:hover {
+    border-color: var(--accent-border);
+}
+
+/* Bouton "Ajouter" — action principale, bien visible sur fond vert */
+.btn-add {
+    margin-left: 8px;
+    background: white;
+    color: #31b572;
+    border-color: transparent;
+}
+
+.btn-add:hover {
+    border-color: white;
+}
+
+/* Bouton "Vider le panier" — action destructive, ton chaud discret */
+.btn-clear {
+    margin-left: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-clear:hover {
+    background: rgba(255, 100, 80, 0.35);
+    border-color: rgba(255, 100, 80, 0.6);
+}
+
+/* Bouton "Fermer" — discret, en haut du panier */
+.btn-ghost {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-ghost:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.7);
 }
